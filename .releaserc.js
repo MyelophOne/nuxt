@@ -78,20 +78,34 @@ export default {
 				},
 				writerOpts: {
 					transform,
-					headerPartial: '## 📦 Release {{version}} ({{date}})\n',
-					mainTemplate:
-						'{{> header}}\n' +
-						'{{#each noteGroups}}' +
-						'### {{title}}\n' +
-						'{{#each notes}}- {{text}}\n{{/each}}' +
-						'{{#unless @last}}\n{{/unless}}' +
-						'{{/each}}' +
-						'{{#each commitGroups}}' +
-						'### {{title}}\n' +
-						'{{#each commits}}{{> commit root=@root}}{{/each}}' +
-						'{{#unless @last}}\n{{/unless}}' +
-						'{{/each}}',
-					commitPartial: '- {{subject}}\n',
+
+					template: ({
+						version,
+						date,
+						noteGroups = [],
+						commitGroups = [],
+					}) => {
+						const sections = [`## 📦 Release ${version} (${date})`];
+
+						for (const group of noteGroups) {
+							sections.push(
+								`### ${group.title}\n${group.notes
+									.map((note) => `- ${note.text}`)
+									.join('\n')}`,
+							);
+						}
+
+						for (const group of commitGroups) {
+							sections.push(
+								`### ${group.title}\n${group.commits
+									.map((commit) => `- ${commit.subject}`)
+									.join('\n')}`,
+							);
+						}
+
+						return sections.join('\n\n') + '\n';
+					},
+
 					groupBy: 'type',
 					commitGroupsSort: 'title',
 					commitsSort: ['subject'],
