@@ -1,3 +1,11 @@
+## 📦 Release 0.24.0 (2026-12-28)
+
+### ✨ Features
+- update dependencies
+
+### 🐛 Bug Fixes
+- semantic release fix
+
 ## 📦 Release 0.23.0 (2026-11-27)
 ### ✨ Features
 - update dependencies, fix errors
