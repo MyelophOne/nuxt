@@ -368,7 +368,6 @@ export default defineNuxtConfig({
 		},
 		optimizeDeps: {
 			exclude: ['vue'],
-			include: ['@vue/devtools-kit'],
 		},
 	},
 	security: {
