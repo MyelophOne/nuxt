@@ -1,3 +1,8 @@
+## 📦 Release 0.24.1 (2026-12-28)
+
+### 🐛 Bug Fixes
+- devtools fix
+
 ## 📦 Release 0.24.0 (2026-12-28)
 
 ### ✨ Features
